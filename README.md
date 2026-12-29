@@ -63,8 +63,9 @@ The observed test result includes the detection signature `Eicar-Test-Signature`
 
 The core lab environment and EICAR detection workflow have been implemented and tested.
 
-Further documentation, configuration evidence, screenshots, and evaluation results will be added as the project documentation progresses.
+The network topology documentation and laboratory screenshots are now available in this repository.
 
+Further configuration details and evaluation results may be added as the project documentation develops.
 ## Disclaimer
 
 This repository documents an educational laboratory environment. Testing is performed in a controlled virtualized setup using harmless test files.
@@ -81,4 +82,4 @@ No production network or third-party system is targeted.
 ## Project Documentation
 
 - [Network Topology](docs/network-topology.md)
-- [Screenshots and Lab Evidence](docs/images/)
+- [Screenshots and Lab Evidence](https://github.com/maminemohammedzakaria71/opnsense-web-traffic-inspection/tree/main/docs/images)
