@@ -16,7 +16,7 @@ flowchart TB
         OPT2["OPT2 - em3<br/>192.168.20.1/24"]
 
         subgraph Inspection["Web Inspection Services"]
-            Squid["Squid Proxy<br/>Port 3130"]
+            Squid["Squid Proxy<br/>192.168.10.1:3130"]
             ICAP["C-ICAP<br/>127.0.0.1:1344"]
             ClamAV["ClamAV<br/>127.0.0.1:3310"]
             Squid --> ICAP
@@ -48,6 +48,4 @@ flowchart TB
     Block["Malware Detection - HTTP 403"]
     EICAR -.-> Squid
     ClamAV -.-> Block
-</mermaid>
 ```
-
