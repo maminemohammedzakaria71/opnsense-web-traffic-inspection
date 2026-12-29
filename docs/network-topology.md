@@ -45,7 +45,7 @@ flowchart TB
     Squid --> Nginx
 
     EICAR["EICAR Test File"]
-    Block["Malware Detection - HTTP 403"]
+    Block["Malware Detection - HTTPS 403"]
     EICAR -.-> Squid
     ClamAV -.-> Block
 ```
