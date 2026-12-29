@@ -14,7 +14,7 @@ The project is developed as part of a final-year technical training project in C
 - Integrate ICAP-based content inspection using C-ICAP.
 - Integrate ClamAV for malware detection.
 - Test malware detection using the harmless EICAR antivirus test file.
-- Evaluate the effectiveness of HTTPS traffic inspection and content blocking.
+- Evaluate HTTPS traffic inspection and content blocking.
 
 ## Lab Environment
 
@@ -28,13 +28,12 @@ The environment is built using Oracle VirtualBox and consists of:
 
 ## Network Architecture
 
-The laboratory uses the following network segments:
-
 | Network | Subnet | OPNsense Gateway |
 |---|---|---|
 | USERS-LAN | `192.168.10.0/24` | `192.168.10.1` |
 | SERVER-LAN | `192.168.20.0/24` | `192.168.20.1` |
 | REMOTE-LAN | `192.168.30.0/24` | `192.168.30.1` |
+| Management LAN | `192.168.215.0/24` | `192.168.215.2` |
 
 ### Main Devices
 
@@ -62,7 +61,7 @@ The laboratory integrates Squid, C-ICAP, and ClamAV to inspect web content and d
 
 The EICAR Standard Anti-Virus Test File is used to validate the malware detection workflow.
 
-The documented test file is hosted on the Debian server at:
+The test file is hosted on the Debian server at:
 
 `/var/www/html/eicar.com.txt`
 
@@ -72,21 +71,38 @@ The inspection workflow includes:
 2. Content inspection using C-ICAP.
 3. Antivirus scanning using ClamAV.
 4. Malware detection and reporting.
-5. Blocking of the detected content by Squid.
+5. Blocking of detected content by Squid.
 
 ### Observed Test Results
 
 - ClamAV detected `Eicar-Test-Signature` with the status `FOUND`.
 - C-ICAP reported `VIRUS DETECTED` and `MALWARE FOUND`.
-- Squid blocked access and returned `HTTP 403 Forbidden` to the client over the HTTPS connection.
+- Squid blocked access and returned an `HTTP 403 Forbidden` response to the client over the HTTPS connection.
 
-EICAR is a harmless industry-standard antivirus test pattern. It is not a real virus.
+EICAR is a harmless, standardized antivirus test file. It is not a real virus.
+
+## Laboratory Screenshots
+
+The following screenshots document the main configuration and testing stages.
+
+| Screenshot | Description |
+|---|---|
+| [02 – OPNsense Interfaces](docs/images/02-opnsense-interfaces.png) | OPNsense network interface configuration |
+| [03 – Squid General Settings](docs/images/03-squid-general-settings.png) | General Squid proxy settings |
+| [04 – Squid Forward Proxy](docs/images/04-squid-forward-proxy.png) | Forward proxy configuration |
+| [05 – C-ICAP](docs/images/05-c-icap.png) | C-ICAP content inspection configuration |
+| [06 – ClamAV](docs/images/06-clamav.png) | ClamAV antivirus configuration |
+| [07 – Successful Web Access](docs/images/07-successful-web-access.png) | Successful web access test |
+| [08 – EICAR Detection and Blocking](docs/images/08-eicar-detection-and-blocking.png) | EICAR detection and blocking evidence |
+| [09 – Malware Detection](docs/images/09-malware.png) | Malware detection evidence |
+
+[Browse all laboratory screenshots](docs/images/)
 
 ## Project Status
 
-The core laboratory environment and EICAR malware detection workflow have been implemented and tested.
+The core laboratory environment and EICAR detection and blocking workflow have been implemented and tested.
 
-The network topology documentation and laboratory screenshots are available in this repository.
+Network topology documentation and laboratory screenshots are included in this repository.
 
 Further configuration details and evaluation results may be added as the project documentation develops.
 
@@ -108,5 +124,5 @@ No production network or third-party system is targeted.
 
 ## Project Documentation
 
-- [Network Topology](https://github.com/maminemohammedzakaria71/opnsense-web-traffic-inspection/blob/main/docs/network-topology.md)
-- [Screenshots and Lab Evidence](https://github.com/maminemohammedzakaria71/opnsense-web-traffic-inspection/tree/main/docs/images)
+- [Network Topology](docs/network-topology.md)
+- [Screenshots and Lab Evidence](docs/images/)
